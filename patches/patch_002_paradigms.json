@@ -28,11 +28,11 @@
     { "paradigm": "V_CLASS_2", "section": "VERB", "tag": "PAST_CAUSAL", "suffix": "ந்ததால்", "drop_chars": 0 },
     { "paradigm": "V_CLASS_2", "section": "VERB", "tag": "ADV_PART", "suffix": "ந்து", "drop_chars": 0 },
     { "paradigm": "V_CLASS_2", "section": "VERB", "tag": "PRES_3SM", "suffix": "கிறான்", "drop_chars": 0 },
+    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "ADV_PART", "suffix": "கி", "drop_chars": 2 },
+    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PAST_3SM", "suffix": "கினான்", "drop_chars": 2 },
+    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PAST_CAUSAL", "suffix": "கியதால்", "drop_chars": 2 },
+    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PRES_3SM", "suffix": "குகிறான்", "drop_chars": 2 }
 
-    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "ADV_PART", "suffix": "ி", "drop_chars": 1 },
-    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PAST_3SM", "suffix": "ினான்", "drop_chars": 1 },
-    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PAST_CAUSAL", "suffix": "ியதால்", "drop_chars": 1 },
-    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PRES_3SM", "suffix": "ுகிறான்", "drop_chars": 1 }
   ],
   "target_paradigms": [
     { "target_lang": "ML", "paradigm": "ML_N_AM", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}ം" },
