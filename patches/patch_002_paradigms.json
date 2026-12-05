@@ -1,759 +1,115 @@
 {
-  "patch_metadata": {
-    "patch_id": "patch_002_paradigms",
-    "version": "1.0.0",
-    "language": "ta",
-    "description": "Master Tamil inflectional paradigms covering all 8 standard noun cases (வேற்றுமை) across major stem classes and all major finite/non-finite verb tense paradigms (காலம்) across Graul/Arden verb classes (1-7) to support 90%+ everyday lexical coverage.",
-    "coverage_target": "90%+ everyday Tamil vocabulary"
-  },
-  "noun_paradigms": {
-    "cases": [
-      {
-        "case_number": 1,
-        "id": "NOM",
-        "tamil_name": "முதல் வேற்றுமை (எழுவாய்)",
-        "english_name": "Nominative",
-        "markers": [
-          "∅"
-        ],
-        "description": "Unmarked subject form."
-      },
-      {
-        "case_number": 2,
-        "id": "ACC",
-        "tamil_name": "இரண்டாம் வேற்றுமை",
-        "english_name": "Accusative",
-        "markers": [
-          "ஐ"
-        ],
-        "description": "Direct object marker (-ஐ)."
-      },
-      {
-        "case_number": 3,
-        "id": "INS_SOC",
-        "tamil_name": "மூன்றாம் வேற்றுமை",
-        "english_name": "Instrumental / Sociative",
-        "markers": [
-          "ஆல்",
-          "ஆன்",
-          "ஓடு",
-          "உடன்"
-        ],
-        "description": "Instrument (-ஆல்) and accompaniment (-ஓடு, -உடன்)."
-      },
-      {
-        "case_number": 4,
-        "id": "DAT",
-        "tamil_name": "நான்காம் வேற்றுமை",
-        "english_name": "Dative",
-        "markers": [
-          "கு",
-          "உக்கு",
-          "க்கு",
-          "அக்கு"
-        ],
-        "description": "Recipient, direction, or goal (-க்கு / -உக்கு)."
-      },
-      {
-        "case_number": 5,
-        "id": "ABL",
-        "tamil_name": "ஐந்தாம் வேற்றுமை",
-        "english_name": "Ablative / Comparative",
-        "markers": [
-          "இல்",
-          "இன்",
-          "இலிருந்து",
-          "இனின்று",
-          "விட",
-          "காட்டிலும்"
-        ],
-        "description": "Source/separation (-இலிருந்து) or comparison (-விட)."
-      },
-      {
-        "case_number": 6,
-        "id": "GEN",
-        "tamil_name": "ஆறாம் வேற்றுமை",
-        "english_name": "Genitive",
-        "markers": [
-          "அது",
-          "ஆது",
-          "உடைய",
-          "இன்",
-          "∅ (oblique)"
-        ],
-        "description": "Possession (-உடைய, -அது, or oblique stem)."
-      },
-      {
-        "case_number": 7,
-        "id": "LOC",
-        "tamil_name": "ஏழாம் வேற்றுமை",
-        "english_name": "Locative",
-        "markers": [
-          "இல்",
-          "கண்",
-          "இடம்",
-          "மேல்",
-          "உள்"
-        ],
-        "description": "Location in/at/on (-இல் for inanimate, -இடம் for animate)."
-      },
-      {
-        "case_number": 8,
-        "id": "VOC",
-        "tamil_name": "எட்டாம் வேற்றுமை (விளி)",
-        "english_name": "Vocative",
-        "markers": [
-          "ஏ",
-          "ஆ",
-          "vowel_lengthening",
-          "m_drop"
-        ],
-        "description": "Direct address form."
-      }
-    ],
-    "plural_markers": {
-      "human_honorific": [
-        "கள்",
-        "மார்",
-        "மார்கள்"
-      ],
-      "general_non_human": [
-        "கள்",
-        "க்கள்"
-      ]
-    },
-    "stem_classes": {
-      "N1_am_ending": {
-        "label": "-அம் (Neuter Nouns, e.g., மரம், புத்தகம், பழம்)",
-        "rule_summary": "Singular oblique replaces -ம் with -த்த்; plural drops -ம் and adds -ங்கள்.",
-        "example_lemma": "மரம்",
-        "singular": {
-          "NOM": "மரம்",
-          "ACC": "மரத்தை",
-          "INS": "மரத்தால்",
-          "SOC": "மரத்தோடு / மரத்துடன்",
-          "DAT": "மரத்திற்கு / மரத்துக்கு",
-          "ABL": "மரத்திலிருந்து",
-          "GEN": "மரத்தின் / மரத்துடைய",
-          "LOC": "மரத்தில்",
-          "VOC": "மரமே"
-        },
-        "plural": {
-          "NOM": "மரங்கள்",
-          "ACC": "மரங்களை",
-          "INS": "மரங்களால்",
-          "SOC": "மரங்களோடு / மரங்களுடன்",
-          "DAT": "மரங்களுக்கு",
-          "ABL": "மரங்களிலிருந்து",
-          "GEN": "மரங்களின் / மரங்களுடைய",
-          "LOC": "மரங்களில்",
-          "VOC": "மரங்களே"
-        }
-      },
-      "N2_tu_ru_doubling": {
-        "label": "-டு / -று Geminating Stems (e.g., வீடு, நாடு, ஆறு, காடு)",
-        "rule_summary": "Singular oblique doubles final stop (-டு -> -ட்ட், -று -> -ற்ற); plural adds -கள்.",
-        "example_lemma": "வீடு",
-        "singular": {
-          "NOM": "வீடு",
-          "ACC": "வீட்டை",
-          "INS": "வீட்டால்",
-          "SOC": "வீட்டோடு / வீட்டுடன்",
-          "DAT": "வீட்டிற்கு / வீட்டுக்கு",
-          "ABL": "வீட்டிலிருந்து",
-          "GEN": "வீட்டின் / வீட்டுடைய",
-          "LOC": "வீட்டில்",
-          "VOC": "வீடே"
-        },
-        "plural": {
-          "NOM": "வீடுகள்",
-          "ACC": "வீடுகளை",
-          "INS": "வீடுகளால்",
-          "SOC": "வீடுகளோடு / வீடுகளுடன்",
-          "DAT": "வீடுகளுக்கு",
-          "ABL": "வீடுகளிலிருந்து",
-          "GEN": "வீடுகளின் / வீடுகளுடைய",
-          "LOC": "வீடுகளில்",
-          "VOC": "வீடுகளே"
-        }
-      },
-      "N3_front_vowel_y_glide": {
-        "label": "-இ / -ஈ / -ஐ Front Vowel Stems (e.g., பள்ளி, தம்பி, கடை, யானை)",
-        "rule_summary": "Inserts palatal glide -ய்- before vowel-initial case suffixes; dative takes -க்கு.",
-        "example_lemma": "கடை",
-        "singular": {
-          "NOM": "கடை",
-          "ACC": "கடையை",
-          "INS": "கடையால்",
-          "SOC": "கடையோடு / கடையுடன்",
-          "DAT": "கடைக்கு",
-          "ABL": "கடையிலிருந்து",
-          "GEN": "கடையின் / கடையுடைய",
-          "LOC": "கடையில்",
-          "VOC": "கடையே"
-        },
-        "plural": {
-          "NOM": "கடைகள்",
-          "ACC": "கடைகளை",
-          "INS": "கடைகளால்",
-          "SOC": "கடைகளோடு / கடைகளுடன்",
-          "DAT": "கடைகளுக்கு",
-          "ABL": "கடைகளிலிருந்து",
-          "GEN": "கடைகளின் / கடைகளுடைய",
-          "LOC": "கடைகளில்",
-          "VOC": "கடைகளே"
-        }
-      },
-      "N4_back_vowel_v_glide": {
-        "label": "-அ / -ஆ / -உ / -ஊ / -ஓ Back Vowel & Short -உ Stems (e.g., பூ, மாடு, அம்மா, பசு)",
-        "rule_summary": "Long vowels insert -வ்- glide and take -க்கள் in plural; kurriyalugaram (-உ) elides -உ before vowels.",
-        "example_lemma": "பூ",
-        "singular": {
-          "NOM": "பூ",
-          "ACC": "பூவை",
-          "INS": "பூவால்",
-          "SOC": "பூவோடு / பூவுடன்",
-          "DAT": "பூவுக்கு",
-          "ABL": "பூவிலிருந்து",
-          "GEN": "பூவின் / பூவுடைய",
-          "LOC": "பூவில்",
-          "VOC": "பூவே"
-        },
-        "plural": {
-          "NOM": "பூக்கள்",
-          "ACC": "பூக்களை",
-          "INS": "பூக்களால்",
-          "SOC": "பூக்களோடு / பூக்களுடன்",
-          "DAT": "பூக்களுக்கு",
-          "ABL": "பூக்களிலிருந்து",
-          "GEN": "பூக்களின் / பூக்களுடைய",
-          "LOC": "பூக்களில்",
-          "VOC": "பூக்களே"
-        }
-      },
-      "N5_consonant_liquid_nasal": {
-        "label": "Consonant-Final Rational/Non-Rational Stems (-ன், -ர், -ல், -ள், -ய், e.g., மனிதன், நண்பர், கண், கல்)",
-        "rule_summary": "Rational nouns use -இடம் for locative; short monosyllables double final consonant (கண் -> கண்ணை).",
-        "example_lemma": "மனிதன்",
-        "singular": {
-          "NOM": "மனிதன்",
-          "ACC": "மனிதனை",
-          "INS": "மனிதனால்",
-          "SOC": "மனிதனோடு / மனிதனுடன்",
-          "DAT": "மனிதனுக்கு",
-          "ABL": "மனிதனிடமிருந்து",
-          "GEN": "மனிதனின் / மனிதனுடைய",
-          "LOC": "மனிதனிடம் / மனிதனில்",
-          "VOC": "மனிதனே"
-        },
-        "plural": {
-          "NOM": "மனிதர்கள்",
-          "ACC": "மனிதர்களை",
-          "INS": "மனிதர்களால்",
-          "SOC": "மனிதர்களோடு / மனிதர்களுடன்",
-          "DAT": "மனிதர்களுக்கு",
-          "ABL": "மனிதர்களிடமிருந்து",
-          "GEN": "மனிதர்களின் / மனிதர்களுடைய",
-          "LOC": "மனிதர்களிடம் / மனிதர்களில்",
-          "VOC": "மனிதர்களே"
-        }
-      }
-    }
-  },
-  "verb_paradigms": {
-    "png_endings": {
-      "1SG": {
-        "suffix": "ஏன்",
-        "label": "நான் (1st Person Singular)"
-      },
-      "1PL_INCL": {
-        "suffix": "ஓம்",
-        "label": "நாம் (1st Person Plural Inclusive)"
-      },
-      "1PL_EXCL": {
-        "suffix": "ஓம்",
-        "label": "நாங்கள் (1st Person Plural Exclusive)"
-      },
-      "2SG": {
-        "suffix": "ஆய்",
-        "label": "நீ (2nd Person Singular)"
-      },
-      "2PL_HON": {
-        "suffix": "ஈர்கள்",
-        "label": "நீங்கள் (2nd Person Plural / Honorific)"
-      },
-      "3SG_M": {
-        "suffix": "ஆன்",
-        "label": "அவன் (3rd Person Singular Masculine)"
-      },
-      "3SG_F": {
-        "suffix": "ஆள்",
-        "label": "அவள் (3rd Person Singular Feminine)"
-      },
-      "3SG_HON": {
-        "suffix": "ஆர்",
-        "label": "அவர் (3rd Person Singular Honorific)"
-      },
-      "3PL_HUM": {
-        "suffix": "ஆர்கள்",
-        "label": "அவர்கள் (3rd Person Plural Human)"
-      },
-      "3SG_NEUT_PAST_PRES": {
-        "suffix": "அது",
-        "label": "அது (3rd Person Singular Neuter - Past/Present)"
-      },
-      "3SG_NEUT_FUT": {
-        "suffix": "உம்",
-        "label": "அது (3rd Person Singular Neuter - Future)"
-      },
-      "3PL_NEUT": {
-        "suffix": "அன",
-        "label": "அவை (3rd Person Plural Neuter)"
-      }
-    },
-    "tense_system": [
-      {
-        "id": "PAST",
-        "tamil_name": "இறந்த காலம்",
-        "english_name": "Simple Past",
-        "markers": [
-          "த்",
-          "ந்த்",
-          "ட்",
-          "ற்",
-          "இன்"
-        ]
-      },
-      {
-        "id": "PRESENT",
-        "tamil_name": "நிகழ் காலம்",
-        "english_name": "Simple Present",
-        "markers": [
-          "கிற்",
-          "கின்ற்",
-          "க்கிற்",
-          "க்கின்ற்"
-        ]
-      },
-      {
-        "id": "FUTURE",
-        "tamil_name": "எதிர் காலம்",
-        "english_name": "Simple Future",
-        "markers": [
-          "வ்",
-          "ப்",
-          "ப்ப்",
-          "உம் (3SG.N)"
-        ]
-      },
-      {
-        "id": "PRESENT_PROG",
-        "tamil_name": "தொடர் நிகழ் காலம்",
-        "english_name": "Present Continuous / Progressive",
-        "pattern": "Adverbial Participle (வினையெச்சம்) + கொண்டிரு + Present PNG"
-      },
-      {
-        "id": "PAST_PROG",
-        "tamil_name": "தொடர் இறந்த காலம்",
-        "english_name": "Past Continuous / Progressive",
-        "pattern": "Adverbial Participle (வினையெச்சம்) + கொண்டிரு + Past PNG"
-      },
-      {
-        "id": "PERFECT",
-        "tamil_name": "முற்று வினை (இரு auxiliary)",
-        "english_name": "Present / Past Perfect",
-        "pattern": "Adverbial Participle (வினையெச்சம்) + இரு + Tense PNG"
-      },
-      {
-        "id": "NEG_PAST_PRES",
-        "tamil_name": "எதிர்மறை (இறந்த/நிகழ்)",
-        "english_name": "Negative (Past & Present)",
-        "pattern": "Infinitive + வில்லை"
-      },
-      {
-        "id": "NEG_FUT_HUM",
-        "tamil_name": "எதிர்மறை (எதிர் - உயர்திணை)",
-        "english_name": "Negative Future (Rational)",
-        "pattern": "Stem + மாட்ட் + PNG"
-      },
-      {
-        "id": "NEG_FUT_NEUT",
-        "tamil_name": "எதிர்மறை (எதிர் - அஃறிணை)",
-        "english_name": "Negative Future (Non-Rational)",
-        "pattern": "Infinitive + ஆது"
-      }
-    ],
-    "verb_classes": {
-      "V1_class1": {
-        "label": "Class 1 (Weak: Past -த்-, Present -கிற்-, Future -வ்- | e.g., செய், அழு, ஆள்)",
-        "example_lemma": "செய்",
-        "infinitive": "செய்ய",
-        "adverbial_participle": "செய்து",
-        "imperative_sg": "செய்",
-        "imperative_pl": "செய்யுங்கள்",
-        "negative_past_present": "செய்யவில்லை",
-        "conjugations": {
-          "PAST": {
-            "1SG": "செய்தேன்",
-            "1PL": "செய்தோம்",
-            "2SG": "செய்தாய்",
-            "2PL": "செய்தீர்கள்",
-            "3SG_M": "செய்தான்",
-            "3SG_F": "செய்தாள்",
-            "3SG_HON": "செய்தார்",
-            "3PL_HUM": "செய்தார்கள்",
-            "3SG_NEUT": "செய்தது",
-            "3PL_NEUT": "செய்தன"
-          },
-          "PRESENT": {
-            "1SG": "செய்கிறேன்",
-            "1PL": "செய்கிறோம்",
-            "2SG": "செய்கிறாய்",
-            "2PL": "செய்கிறீர்கள்",
-            "3SG_M": "செய்கிறான்",
-            "3SG_F": "செய்கிறாள்",
-            "3SG_HON": "செய்கிறார்",
-            "3PL_HUM": "செய்கிறார்கள்",
-            "3SG_NEUT": "செய்கிறது",
-            "3PL_NEUT": "செய்கின்றன"
-          },
-          "FUTURE": {
-            "1SG": "செய்வேன்",
-            "1PL": "செய்வோம்",
-            "2SG": "செய்வாய்",
-            "2PL": "செய்வீர்கள்",
-            "3SG_M": "செய்வான்",
-            "3SG_F": "செய்வாள்",
-            "3SG_HON": "செய்வார்",
-            "3PL_HUM": "செய்வார்கள்",
-            "3SG_NEUT": "செய்யும்",
-            "3PL_NEUT": "செய்யும்"
-          }
-        }
-      },
-      "V2_class2": {
-        "label": "Class 2 (Weak: Past -ந்த்-, Present -கிற்-, Future -வ்- | e.g., உட்கார், விழு, வாழ்)",
-        "example_lemma": "விழு",
-        "infinitive": "விழ",
-        "adverbial_participle": "விழுந்து",
-        "imperative_sg": "விழு",
-        "imperative_pl": "விழுங்கள்",
-        "negative_past_present": "விழவில்லை",
-        "conjugations": {
-          "PAST": {
-            "1SG": "விழுந்தேன்",
-            "1PL": "விழுந்தோம்",
-            "2SG": "விழுந்தாய்",
-            "2PL": "விழுந்தீர்கள்",
-            "3SG_M": "விழுந்தான்",
-            "3SG_F": "விழுந்தாள்",
-            "3SG_HON": "விழுந்தார்",
-            "3PL_HUM": "விழுந்தார்கள்",
-            "3SG_NEUT": "விழுந்தது",
-            "3PL_NEUT": "விழுந்தன"
-          },
-          "PRESENT": {
-            "1SG": "விழுகிறேன்",
-            "1PL": "விழுகிறோம்",
-            "2SG": "விழுகிறாய்",
-            "2PL": "விழுகிறீர்கள்",
-            "3SG_M": "விழுகிறான்",
-            "3SG_F": "விழுகிறாள்",
-            "3SG_HON": "விழுகிறார்",
-            "3PL_HUM": "விழுகிறார்கள்",
-            "3SG_NEUT": "விழுகிறது",
-            "3PL_NEUT": "விழுகின்றன"
-          },
-          "FUTURE": {
-            "1SG": "விழுவேன்",
-            "1PL": "விழுவோம்",
-            "2SG": "விழுவாய்",
-            "2PL": "விழுவீர்கள்",
-            "3SG_M": "விழுவான்",
-            "3SG_F": "விழுவாள்",
-            "3SG_HON": "விழுவார்",
-            "3PL_HUM": "விழுவார்கள்",
-            "3SG_NEUT": "விழும்",
-            "3PL_NEUT": "விழும்"
-          }
-        }
-      },
-      "V3_class3": {
-        "label": "Class 3 (Weak -உ Stems: Past -இன்-, Present -கிற்-, Future -வ்- | e.g., வாங்கு, பேசு, எழுது, தூங்கு)",
-        "example_lemma": "வாங்கு",
-        "infinitive": "வாங்க",
-        "adverbial_participle": "வாங்கி",
-        "imperative_sg": "வாங்கு",
-        "imperative_pl": "வாங்குங்கள்",
-        "negative_past_present": "வாங்கவில்லை",
-        "conjugations": {
-          "PAST": {
-            "1SG": "வாங்கினேன்",
-            "1PL": "வாங்கினோம்",
-            "2SG": "வாங்கினாய்",
-            "2PL": "வாங்கினீர்கள்",
-            "3SG_M": "வாங்கினான்",
-            "3SG_F": "வாங்கினாள்",
-            "3SG_HON": "வாங்கினார்",
-            "3PL_HUM": "வாங்கினார்கள்",
-            "3SG_NEUT": "வாங்கியது / வாங்கிற்று",
-            "3PL_NEUT": "வாங்கின"
-          },
-          "PRESENT": {
-            "1SG": "வாங்குகிறேன்",
-            "1PL": "வாங்குகிறோம்",
-            "2SG": "வாங்குகிறாய்",
-            "2PL": "வாங்குகிறீர்கள்",
-            "3SG_M": "வாங்குகிறான்",
-            "3SG_F": "வாங்குகிறாள்",
-            "3SG_HON": "வாங்குகிறார்",
-            "3PL_HUM": "வாங்குகிறார்கள்",
-            "3SG_NEUT": "வாங்குகிறது",
-            "3PL_NEUT": "வாங்குகின்றன"
-          },
-          "FUTURE": {
-            "1SG": "வாங்குவேன்",
-            "1PL": "வாங்குவோம்",
-            "2SG": "வாங்குவாய்",
-            "2PL": "வாங்குவீர்கள்",
-            "3SG_M": "வாங்குவான்",
-            "3SG_F": "வாங்குவாள்",
-            "3SG_HON": "வாங்குவார்",
-            "3PL_HUM": "வாங்குவார்கள்",
-            "3SG_NEUT": "வாங்கும்",
-            "3PL_NEUT": "வாங்கும்"
-          }
-        }
-      },
-      "V4_class4": {
-        "label": "Class 4 (Weak -டு/-று Stems: Past -ட்ட்-/-ற்ற-, Present -கிற்-, Future -வ்- | e.g., போடு, சாப்பிடு, பெறு)",
-        "example_lemma": "சாப்பிடு",
-        "infinitive": "சாப்பிட",
-        "adverbial_participle": "சாப்பிட்டு",
-        "imperative_sg": "சாப்பிடு",
-        "imperative_pl": "சாப்பிடுங்கள்",
-        "negative_past_present": "சாப்பிடவில்லை",
-        "conjugations": {
-          "PAST": {
-            "1SG": "சாப்பிட்டேன்",
-            "1PL": "சாப்பிட்டோம்",
-            "2SG": "சாப்பிட்டாய்",
-            "2PL": "சாப்பிட்டீர்கள்",
-            "3SG_M": "சாப்பிட்டான்",
-            "3SG_F": "சாப்பிட்டாள்",
-            "3SG_HON": "சாப்பிட்டார்",
-            "3PL_HUM": "சாப்பிட்டார்கள்",
-            "3SG_NEUT": "சாப்பிட்டது",
-            "3PL_NEUT": "சாப்பிட்டன"
-          },
-          "PRESENT": {
-            "1SG": "சாப்பிடுகிறேன்",
-            "1PL": "சாப்பிடுகிறோம்",
-            "2SG": "சாப்பிடுகிறாய்",
-            "2PL": "சாப்பிடுகிறீர்கள்",
-            "3SG_M": "சாப்பிடுகிறான்",
-            "3SG_F": "சாப்பிடுகிறாள்",
-            "3SG_HON": "சாப்பிடுகிறார்",
-            "3PL_HUM": "சாப்பிடுகிறார்கள்",
-            "3SG_NEUT": "சாப்பிடுகிறது",
-            "3PL_NEUT": "சாப்பிடுகின்றன"
-          },
-          "FUTURE": {
-            "1SG": "சாப்பிடுவேன்",
-            "1PL": "சாப்பிடுவோம்",
-            "2SG": "சாப்பிடுவாய்",
-            "2PL": "சாப்பிடுவீர்கள்",
-            "3SG_M": "சாப்பிடுவான்",
-            "3SG_F": "சாப்பிடுவாள்",
-            "3SG_HON": "சாப்பிடுவார்",
-            "3PL_HUM": "சாப்பிடுவார்கள்",
-            "3SG_NEUT": "சாப்பிடும்",
-            "3PL_NEUT": "சாப்பிடும்"
-          }
-        }
-      },
-      "V5_class5": {
-        "label": "Class 5 (Mid: Past -ட்-/-ற்-, Present -கிற்-, Future -ப்- | e.g., உண், கேள், கல், நில்)",
-        "example_lemma": "கேள்",
-        "infinitive": "கேட்க",
-        "adverbial_participle": "கேட்டு",
-        "imperative_sg": "கேள்",
-        "imperative_pl": "கேளுங்கள்",
-        "negative_past_present": "கேட்கவில்லை",
-        "conjugations": {
-          "PAST": {
-            "1SG": "கேட்டேன்",
-            "1PL": "கேட்டோம்",
-            "2SG": "கேட்டாய்",
-            "2PL": "கேட்டீர்கள்",
-            "3SG_M": "கேட்டான்",
-            "3SG_F": "கேட்டாள்",
-            "3SG_HON": "கேட்டார்",
-            "3PL_HUM": "கேட்டார்கள்",
-            "3SG_NEUT": "கேட்டது",
-            "3PL_NEUT": "கேட்டன"
-          },
-          "PRESENT": {
-            "1SG": "கேட்கிறேன்",
-            "1PL": "கேட்கிறோம்",
-            "2SG": "கேட்கிறாய்",
-            "2PL": "கேட்கிறீர்கள்",
-            "3SG_M": "கேட்கிறான்",
-            "3SG_F": "கேட்கிறாள்",
-            "3SG_HON": "கேட்கிறார்",
-            "3PL_HUM": "கேட்கிறார்கள்",
-            "3SG_NEUT": "கேட்கிறது",
-            "3PL_NEUT": "கேட்கின்றன"
-          },
-          "FUTURE": {
-            "1SG": "கேட்பேன்",
-            "1PL": "கேட்போம்",
-            "2SG": "கேட்பாய்",
-            "2PL": "கேட்பீர்கள்",
-            "3SG_M": "கேட்பான்",
-            "3SG_F": "கேட்பாள்",
-            "3SG_HON": "கேட்பார்",
-            "3PL_HUM": "கேட்பார்கள்",
-            "3SG_NEUT": "கேட்கும்",
-            "3PL_NEUT": "கேட்கும்"
-          }
-        }
-      },
-      "V6_class6": {
-        "label": "Class 6 (Strong: Past -த்த்-, Present -க்கிற்-, Future -ப்ப்- | e.g., படி, பார், குடி, சிரி)",
-        "example_lemma": "படி",
-        "infinitive": "படிக்க",
-        "adverbial_participle": "படித்து",
-        "imperative_sg": "படி",
-        "imperative_pl": "படியுங்கள்",
-        "negative_past_present": "படிக்கவில்லை",
-        "conjugations": {
-          "PAST": {
-            "1SG": "படித்தேன்",
-            "1PL": "படித்தோம்",
-            "2SG": "படித்தாய்",
-            "2PL": "படித்தீர்கள்",
-            "3SG_M": "படித்தான்",
-            "3SG_F": "படித்தாள்",
-            "3SG_HON": "படித்தார்",
-            "3PL_HUM": "படித்தார்கள்",
-            "3SG_NEUT": "படித்தது",
-            "3PL_NEUT": "படித்தன"
-          },
-          "PRESENT": {
-            "1SG": "படிக்கிறேன்",
-            "1PL": "படிக்கிறோம்",
-            "2SG": "படிக்கிறாய்",
-            "2PL": "படிக்கிறீர்கள்",
-            "3SG_M": "படிக்கிறான்",
-            "3SG_F": "படிக்கிறாள்",
-            "3SG_HON": "படிக்கிறார்",
-            "3PL_HUM": "படிக்கிறார்கள்",
-            "3SG_NEUT": "படிக்கிறது",
-            "3PL_NEUT": "படிக்கின்றன"
-          },
-          "FUTURE": {
-            "1SG": "படிப்பேன்",
-            "1PL": "படிப்போம்",
-            "2SG": "படிப்பாய்",
-            "2PL": "படிப்பீர்கள்",
-            "3SG_M": "படிப்பான்",
-            "3SG_F": "படிப்பாள்",
-            "3SG_HON": "படிப்பார்",
-            "3PL_HUM": "படிப்பார்கள்",
-            "3SG_NEUT": "படிக்கும்",
-            "3PL_NEUT": "படிக்கும்"
-          }
-        }
-      },
-      "V7_class7": {
-        "label": "Class 7 (Strong: Past -ந்த்-, Present -க்கிற்-, Future -ப்ப்- | e.g., நட, இரு, திற, மற)",
-        "example_lemma": "நட",
-        "infinitive": "நடக்க",
-        "adverbial_participle": "நடந்து",
-        "imperative_sg": "நட",
-        "imperative_pl": "நடவுங்கள்",
-        "negative_past_present": "நடக்கவில்லை",
-        "conjugations": {
-          "PAST": {
-            "1SG": "நடந்தேன்",
-            "1PL": "நடந்தோம்",
-            "2SG": "நடந்தாய்",
-            "2PL": "நடந்தீர்கள்",
-            "3SG_M": "நடந்தான்",
-            "3SG_F": "நடந்தாள்",
-            "3SG_HON": "நடந்தார்",
-            "3PL_HUM": "நடந்தார்கள்",
-            "3SG_NEUT": "நடந்தது",
-            "3PL_NEUT": "நடந்தன"
-          },
-          "PRESENT": {
-            "1SG": "நடக்கிறேன்",
-            "1PL": "நடக்கிறோம்",
-            "2SG": "நடக்கிறாய்",
-            "2PL": "நடக்கிறீர்கள்",
-            "3SG_M": "நடக்கிறான்",
-            "3SG_F": "நடக்கிறாள்",
-            "3SG_HON": "நடக்கிறார்",
-            "3PL_HUM": "நடக்கிறார்கள்",
-            "3SG_NEUT": "நடக்கிறது",
-            "3PL_NEUT": "நடக்கின்றன"
-          },
-          "FUTURE": {
-            "1SG": "நடப்பேன்",
-            "1PL": "நடப்போம்",
-            "2SG": "நடப்பாய்",
-            "2PL": "நடப்பீர்கள்",
-            "3SG_M": "நடப்பான்",
-            "3SG_F": "நடப்பாள்",
-            "3SG_HON": "நடப்பார்",
-            "3PL_HUM": "நடப்பார்கள்",
-            "3SG_NEUT": "நடக்கும்",
-            "3PL_NEUT": "நடக்கும்"
-          }
-        }
-      },
-      "V_IRR_common": {
-        "label": "High-Frequency Irregular Verbs (வா, போ, தா, சொல், காண்)",
-        "verbs": {
-          "வா": {
-            "infinitive": "வர",
-            "adverbial_participle": "வந்து",
-            "imperative_sg": "வா",
-            "imperative_pl": "வாருங்கள்",
-            "PAST_1SG": "வந்தேன்",
-            "PRESENT_1SG": "வருகிறேன்",
-            "FUTURE_1SG": "வருவேன்"
-          },
-          "போ": {
-            "infinitive": "போக",
-            "adverbial_participle": "போய்",
-            "imperative_sg": "போ",
-            "imperative_pl": "போங்கள்",
-            "PAST_1SG": "போனேன்",
-            "PRESENT_1SG": "போகிறேன்",
-            "FUTURE_1SG": "போவேன்"
-          },
-          "தா": {
-            "infinitive": "தர",
-            "adverbial_participle": "தந்து",
-            "imperative_sg": "தா",
-            "imperative_pl": "தாருங்கள்",
-            "PAST_1SG": "தந்தேன்",
-            "PRESENT_1SG": "தருகிறேன்",
-            "FUTURE_1SG": "தருவேன்"
-          },
-          "சொல்": {
-            "infinitive": "சொல்ல",
-            "adverbial_participle": "சொல்லி",
-            "imperative_sg": "சொல்",
-            "imperative_pl": "சொல்லுங்கள்",
-            "PAST_1SG": "சொன்னேன்",
-            "PRESENT_1SG": "சொல்கிறேன்",
-            "FUTURE_1SG": "சொல்வேன்"
-          }
-        }
-      }
-    }
-  }
-}
+  "tamil_paradigms": [
+    { "paradigm": "N_AM_NEUTER", "section": "NOUN", "tag": "NOM_SG", "suffix": "ம்", "drop_chars": 0 },
+    { "paradigm": "N_AM_NEUTER", "section": "NOUN", "tag": "ACC_SG", "suffix": "த்தை", "drop_chars": 0 },
+    { "paradigm": "N_AM_NEUTER", "section": "NOUN", "tag": "DAT_SG", "suffix": "த்திற்கு", "drop_chars": 0 },
+    { "paradigm": "N_AM_NEUTER", "section": "NOUN", "tag": "LOC_SG", "suffix": "த்தில்", "drop_chars": 0 },
+    { "paradigm": "N_AM_NEUTER", "section": "NOUN", "tag": "NOM_PL", "suffix": "ங்கள்", "drop_chars": 0 },
+    { "paradigm": "N_AM_NEUTER", "section": "NOUN", "tag": "ACC_PL", "suffix": "ங்களை", "drop_chars": 0 },
+
+    { "paradigm": "N_CONS_MASC", "section": "NOUN", "tag": "NOM_SG", "suffix": "", "drop_chars": 0 },
+    { "paradigm": "N_CONS_MASC", "section": "NOUN", "tag": "ACC_SG", "suffix": "ஐ", "drop_chars": 0 },
+    { "paradigm": "N_CONS_MASC", "section": "NOUN", "tag": "DAT_SG", "suffix": "உக்கு", "drop_chars": 0 },
+    { "paradigm": "N_CONS_MASC", "section": "NOUN", "tag": "NOM_PL", "suffix": "கள்", "drop_chars": 0 },
+
+    { "paradigm": "N_KAL_GEM", "section": "NOUN", "tag": "NOM_SG", "suffix": "ல்", "drop_chars": 0 },
+    { "paradigm": "N_KAL_GEM", "section": "NOUN", "tag": "ACC_SG", "suffix": "ல்லை", "drop_chars": 0 },
+    { "paradigm": "N_KAL_GEM", "section": "NOUN", "tag": "NOM_PL", "suffix": "ற்கள்", "drop_chars": 0 },
+    { "paradigm": "N_KAL_GEM", "section": "NOUN", "tag": "ACC_PL", "suffix": "ற்களை", "drop_chars": 0 },
+
+    { "paradigm": "N_FRONT_VOWEL", "section": "NOUN", "tag": "NOM_SG", "suffix": "", "drop_chars": 0 },
+    { "paradigm": "N_FRONT_VOWEL", "section": "NOUN", "tag": "ACC_SG", "suffix": "யை", "drop_chars": 0 },
+    { "paradigm": "N_FRONT_VOWEL", "section": "NOUN", "tag": "DAT_SG", "suffix": "க்கு", "drop_chars": 0 },
+    { "paradigm": "N_FRONT_VOWEL", "section": "NOUN", "tag": "LOC_SG", "suffix": "யில்", "drop_chars": 0 },
+    { "paradigm": "N_FRONT_VOWEL", "section": "NOUN", "tag": "NOM_PL", "suffix": "கள்", "drop_chars": 0 },
+
+    { "paradigm": "V_CLASS_2", "section": "VERB", "tag": "PAST_3PN_PL", "suffix": "ந்தன", "drop_chars": 0 },
+    { "paradigm": "V_CLASS_2", "section": "VERB", "tag": "PAST_3SM", "suffix": "ந்தான்", "drop_chars": 0 },
+    { "paradigm": "V_CLASS_2", "section": "VERB", "tag": "PAST_CAUSAL", "suffix": "ந்ததால்", "drop_chars": 0 },
+    { "paradigm": "V_CLASS_2", "section": "VERB", "tag": "ADV_PART", "suffix": "ந்து", "drop_chars": 0 },
+    { "paradigm": "V_CLASS_2", "section": "VERB", "tag": "PRES_3SM", "suffix": "கிறான்", "drop_chars": 0 },
+
+    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "ADV_PART", "suffix": "இ", "drop_chars": 1 },
+    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PAST_3SM", "suffix": "இனான்", "drop_chars": 1 },
+    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PAST_CAUSAL", "suffix": "இயதால்", "drop_chars": 1 },
+    { "paradigm": "V_CLASS_3", "section": "VERB", "tag": "PRES_3SM", "suffix": "உகிறான்", "drop_chars": 1 }
+  ],
+  "target_paradigms": [
+    { "target_lang": "ML", "paradigm": "ML_N_AM", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}ം" },
+    { "target_lang": "ML", "paradigm": "ML_N_AM", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}ത്തെ" },
+    { "target_lang": "ML", "paradigm": "ML_N_AM", "section": "NOUN", "tag": "DAT_SG", "template": "{stem}ത്തിന്" },
+    { "target_lang": "ML", "paradigm": "ML_N_AM", "section": "NOUN", "tag": "LOC_SG", "template": "{stem}ത്തിൽ" },
+    { "target_lang": "ML", "paradigm": "ML_N_AM", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}ങ്ങൾ" },
+    { "target_lang": "ML", "paradigm": "ML_N_AM", "section": "NOUN", "tag": "ACC_PL", "template": "{stem}ങ്ങളെ" },
+
+    { "target_lang": "ML", "paradigm": "ML_N_CONS", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}" },
+    { "target_lang": "ML", "paradigm": "ML_N_CONS", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}നെ" },
+    { "target_lang": "ML", "paradigm": "ML_N_CONS", "section": "NOUN", "tag": "DAT_SG", "template": "{stem}ന്" },
+    { "target_lang": "ML", "paradigm": "ML_N_CONS", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}മാർ" },
+
+    { "target_lang": "ML", "paradigm": "ML_N_KAL", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}ല്ല്" },
+    { "target_lang": "ML", "paradigm": "ML_N_KAL", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}ല്ലിനെ" },
+    { "target_lang": "ML", "paradigm": "ML_N_KAL", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}ല്ലുകൾ" },
+    { "target_lang": "ML", "paradigm": "ML_N_KAL", "section": "NOUN", "tag": "ACC_PL", "template": "{stem}ല്ലുകളെ" },
+
+    { "target_lang": "ML", "paradigm": "ML_V_GEN", "section": "VERB", "tag": "PAST_3PN_PL", "template": "{stem}ു" },
+    { "target_lang": "ML", "paradigm": "ML_V_GEN", "section": "VERB", "tag": "PAST_3SM", "template": "{stem}ു" },
+    { "target_lang": "ML", "paradigm": "ML_V_GEN", "section": "VERB", "tag": "PAST_CAUSAL", "template": "{stem}തിനാൽ" },
+    { "target_lang": "ML", "paradigm": "ML_V_GEN", "section": "VERB", "tag": "ADV_PART", "template": "{stem}ി" },
+
+    { "target_lang": "KN", "paradigm": "KN_N_A", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}ವು" },
+    { "target_lang": "KN", "paradigm": "KN_N_A", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}ವನ್ನು" },
+    { "target_lang": "KN", "paradigm": "KN_N_A", "section": "NOUN", "tag": "DAT_SG", "template": "{stem}ಕ್ಕೆ" },
+    { "target_lang": "KN", "paradigm": "KN_N_A", "section": "NOUN", "tag": "LOC_SG", "template": "{stem}ದಲ್ಲಿ" },
+    { "target_lang": "KN", "paradigm": "KN_N_A", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}ಗಳು" },
+    { "target_lang": "KN", "paradigm": "KN_N_A", "section": "NOUN", "tag": "ACC_PL", "template": "{stem}ಗಳನ್ನು" },
+
+    { "target_lang": "KN", "paradigm": "KN_N_CONS", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}ನು" },
+    { "target_lang": "KN", "paradigm": "KN_N_CONS", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}ನನ್ನು" },
+    { "target_lang": "KN", "paradigm": "KN_N_CONS", "section": "NOUN", "tag": "DAT_SG", "template": "{stem}ನಿಗೆ" },
+    { "target_lang": "KN", "paradigm": "KN_N_CONS", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}ರು" },
+
+    { "target_lang": "KN", "paradigm": "KN_N_KAL", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}ಲ್ಲು" },
+    { "target_lang": "KN", "paradigm": "KN_N_KAL", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}ಲ್ಲನ್ನು" },
+    { "target_lang": "KN", "paradigm": "KN_N_KAL", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}ಲ್ಲುಗಳು" },
+    { "target_lang": "KN", "paradigm": "KN_N_KAL", "section": "NOUN", "tag": "ACC_PL", "template": "{stem}ಲ್ಲುಗಳನ್ನು" },
+
+    { "target_lang": "KN", "paradigm": "KN_V_GEN", "section": "VERB", "tag": "PAST_3PN_PL", "template": "{stem}ವು" },
+    { "target_lang": "KN", "paradigm": "KN_V_GEN", "section": "VERB", "tag": "PAST_3SM", "template": "{stem}ನು" },
+    { "target_lang": "KN", "paradigm": "KN_V_GEN", "section": "VERB", "tag": "PAST_CAUSAL", "template": "{stem}ದ್ದರಿಂದ" },
+    { "target_lang": "KN", "paradigm": "KN_V_GEN", "section": "VERB", "tag": "ADV_PART", "template": "{stem}ಿ" },
+
+    { "target_lang": "TE", "paradigm": "TE_N_MU", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}ము" },
+    { "target_lang": "TE", "paradigm": "TE_N_MU", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}మును" },
+    { "target_lang": "TE", "paradigm": "TE_N_MU", "section": "NOUN", "tag": "DAT_SG", "template": "{stem}మునకు" },
+    { "target_lang": "TE", "paradigm": "TE_N_MU", "section": "NOUN", "tag": "LOC_SG", "template": "{stem}ములో" },
+    { "target_lang": "TE", "paradigm": "TE_N_MU", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}ములు" },
+    { "target_lang": "TE", "paradigm": "TE_N_MU", "section": "NOUN", "tag": "ACC_PL", "template": "{stem}ములను" },
+
+    { "target_lang": "TE", "paradigm": "TE_N_CONS", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}డు" },
+    { "target_lang": "TE", "paradigm": "TE_N_CONS", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}ని" },
+    { "target_lang": "TE", "paradigm": "TE_N_CONS", "section": "NOUN", "tag": "DAT_SG", "template": "{stem}నికి" },
+    { "target_lang": "TE", "paradigm": "TE_N_CONS", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}లు" },
+
+    { "target_lang": "TE", "paradigm": "TE_N_KAL", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}యి" },
+    { "target_lang": "TE", "paradigm": "TE_N_KAL", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}తిని" },
+    { "target_lang": "TE", "paradigm": "TE_N_KAL", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}ళ్ళు" },
+    { "target_lang": "TE", "paradigm": "TE_N_KAL", "section": "NOUN", "tag": "ACC_PL", "template": "{stem}ళ్ళను" },
+
+    { "target_lang": "TE", "paradigm": "TE_V_GEN", "section": "VERB", "tag": "PAST_3PN_PL", "template": "{stem}యి" },
+    { "target_lang": "TE", "paradigm": "TE_V_GEN", "section": "VERB", "tag": "PAST_3SM", "template": "{stem}డు" },
+    { "target_lang": "TE", "paradigm": "TE_V_GEN", "section": "VERB", "tag": "PAST_CAUSAL", "template": "{stem}నందువల్ల" },
+    { "target_lang": "TE", "paradigm": "TE_V_GEN", "section": "VERB", "tag": "ADV_PART", "template": "{stem}ి" },
+
+    { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "NOM_SG", "template": "{stem}" },
+    { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "ACC_SG", "template": "{stem}" },
+    { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "DAT_SG", "template": "to {stem}" },
+    { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "LOC_SG", "template": "in {stem}" },
+    { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}s" },
+    { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "ACC_PL", "template": "{stem}s" },
+
+{ "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_3PN_PL", "template": "{stem}-PAST" },
+{ "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_3SM", "template": "{stem}-PAST" },
+{ "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_CAUSAL", "template": "because-{stem}-PAST" },
+{ "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "ADV_PART", "template": "towards-{stem}" }
+]
