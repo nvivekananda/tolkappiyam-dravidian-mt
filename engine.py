@@ -81,14 +81,11 @@ def to_english_past(base_verb: str) -> str:
 
 
 def render_english_clause(tokens: list[dict]) -> str:
-    """Deterministically reorders Tamil SOV clause tokens into natural English SVO."""
     if not tokens:
         return ""
-
     if any(t["pass"] or t["missing"] for t in tokens):
         return " ".join(t["surface"] for t in tokens)
 
-    # Pass 1: Collapse [Noun + Postpositional Verb (e.g., மரத்தை நோக்கிக் -> at the tree)]
     collapsed = []
     i = 0
     while i < len(tokens):
@@ -103,54 +100,33 @@ def render_english_clause(tokens: list[dict]) -> str:
         collapsed.append({"role": "TOKEN", "token": cur})
         i += 1
 
-    # Pass 2: Extract Subject, Direct Object, Prepositional Phrases, and Main Verb
     prefix_conj = ""
-    subjects = []
-    objects = []
-    prep_phrases = []
-    verbs = []
+    subjects, objects, prep_phrases, verbs = [], [], [], []
 
     for item in collapsed:
         if item["role"] == "PP":
             prep_phrases.append(item["text"])
             continue
-
         tok = item["token"]
         tag = tok["tag"]
         surf = tok["surface"]
-
         if tag.startswith("NOM_"):
-            phrase = f"the {surf}" if tag == "NOM_SG" else surf
-            subjects.append(phrase)
+            subjects.append(f"the {surf}" if tag == "NOM_SG" else surf)
         elif tag.startswith("ACC_"):
-            phrase = f"the {surf}" if tag == "ACC_SG" else surf
-            objects.append(phrase)
+            objects.append(f"the {surf}" if tag == "ACC_SG" else surf)
         elif tag.startswith(("DAT_", "LOC_", "ABL_", "INS_")):
             prep_phrases.append(surf)
         elif tag == "PAST_CAUSAL":
             prefix_conj = "Because"
             verbs.append(to_english_past(surf))
-        elif tag.startswith("PAST_"):
-            verbs.append(to_english_past(surf))
-        elif tag == "ADV_PART":
+        elif tag.startswith("PAST_") or tag == "ADV_PART":
             verbs.append(to_english_past(surf))
         else:
             verbs.append(surf)
 
-    # Assemble in English order: [Conjunction] + [Subject] + [Verb] + [Object] + [Prep Phrases]
-    parts = []
-    if prefix_conj:
-        parts.append(prefix_conj)
-    parts.extend(subjects)
-    parts.extend(verbs)
-    parts.extend(objects)
-    parts.extend(prep_phrases)
-
+    parts = ([prefix_conj] if prefix_conj else []) + subjects + verbs + objects + prep_phrases
     return " ".join(parts).strip()
-
-
 def initialize_database() -> list[str]:
-    """Runs once per app startup/cache refresh to sync patches/*.json into SQLite."""
     logs = []
     os.makedirs(PATCH_DIR, exist_ok=True)
     with sqlite3.connect(DB_PATH) as conn:
@@ -239,7 +215,6 @@ def initialize_database() -> list[str]:
 
 
 def get_available_paradigms() -> dict:
-    """Fetches existing paradigm IDs so the Streamlit UI can populate dropdowns."""
     with sqlite3.connect(DB_PATH) as conn:
         ta = [r[0] for r in conn.execute("SELECT DISTINCT paradigm FROM tamil_paradigms").fetchall()]
         targets = {}
@@ -266,60 +241,59 @@ def translate_text(passage: str) -> dict:
 
             for raw_token in clause.split():
                 clean = normalize_nfc(raw_token)
-                candidates = [clean]
-                if len(clean) > 2 and clean.endswith(("க்", "ச்", "த்", "ப்")):
-                    candidates.append(clean[:-2])
+                candidates = [clean, clean[:-2]] if len(clean) > 2 and clean.endswith(("க்", "ச்", "த்", "ப்")) else [clean]
 
                 match = None
                 for cand in candidates:
-                    match = conn.execute(
-                        "SELECT lemma, tag FROM tamil_surface_index WHERE surface_iso = ?", (cand,)
-).fetchone()
-if match:
-  break
-if not match:
-if clean not in seen_pass:
-  seen_pass.add(clean)
-pass_tokens.append(clean)
-for lang in TARGET_LANGS:
-  clause_words[lang].append(f"[PASS:{clean}]")
-en_tokens.append({"surface": f"[PASS:{clean}]", "tag": "", "lemma": "", "pass": True, "missing": False})
-continue
-lemma, tag = match
-for lang in TARGET_LANGS:
-row = conn.execute("""
-SELECT b.target_stem, tp.template
-FROM bilingual_lexicon b
-JOIN target_paradigms tp
-ON b.target_lang = tp.target_lang AND b.paradigm = tp.paradigm
-WHERE b.src_lemma = ? AND b.target_lang = ? AND tp.tag = ?
-""", (lemma, lang, tag)).fetchone()
-if row:
-  surface = row[1].format(stem=row[0])
-verify_script_isolation(surface, lang)
-clause_words[lang].append(surface)
-if lang == "EN":
-  en_tokens.append({"surface": surface, "tag": tag, "lemma": lemma, "pass": False, "missing": False})
-else:
-miss = f"[MISSING_TAG:{lemma}:{tag}]"
-clause_words[lang].append(miss)
-if lang == "EN":
-  en_tokens.append({"surface": miss, "tag": tag, "lemma": lemma, "pass": False, "missing": True})
-for lang in TARGET_LANGS:
-if lang == "EN":
-  outputs["EN"].append(render_english_clause(en_tokens))
-else:
-outputs[lang].append(" ".join(clause_words[lang]))
-en_sentence = ", ".join(outputs["EN"])
-if en_sentence:
-en_sentence = en_sentence[0].upper() + en_sentence[1:] + "."
-return {
-"translations": {
-"ML": ", ".join(outputs["ML"]),
-"KN": ", ".join(outputs["KN"]),
-"TE": ", ".join(outputs["TE"]),
-"EN": en_sentence,
-},
-"pass_tokens": pass_tokens,
-"latency_ms": round((time.perf_counter() - start) * 1000, 2),
-}
+                    match = conn.execute("SELECT lemma, tag FROM tamil_surface_index WHERE surface_iso = ?", (cand,)).fetchone()
+                    if match:
+                        break
+
+                if not match:
+                    if clean not in seen_pass:
+                        seen_pass.add(clean)
+                        pass_tokens.append(clean)
+                    for lang in TARGET_LANGS:
+                        clause_words[lang].append(f"[PASS:{clean}]")
+                    en_tokens.append({"surface": f"[PASS:{clean}]", "tag": "", "lemma": "", "pass": True, "missing": False})
+                    continue
+
+                lemma, tag = match
+                for lang in TARGET_LANGS:
+                    row = conn.execute("""
+                        SELECT b.target_stem, tp.template
+                        FROM bilingual_lexicon b
+                        JOIN target_paradigms tp
+                          ON b.target_lang = tp.target_lang AND b.paradigm = tp.paradigm
+                        WHERE b.src_lemma = ? AND b.target_lang = ? AND tp.tag = ?
+                    """, (lemma, lang, tag)).fetchone()
+
+                    if row:
+                        surface = row[1].format(stem=row[0])
+                        verify_script_isolation(surface, lang)
+                        clause_words[lang].append(surface)
+                        if lang == "EN":
+                            en_tokens.append({"surface": surface, "tag": tag, "lemma": lemma, "pass": False, "missing": False})
+                    else:
+                        miss = f"[MISSING_TAG:{lemma}:{tag}]"
+                        clause_words[lang].append(miss)
+                        if lang == "EN":
+                            en_tokens.append({"surface": miss, "tag": tag, "lemma": lemma, "pass": False, "missing": True})
+
+            outputs["EN"].append(render_english_clause(en_tokens))
+            for lang in ["ML", "KN", "TE"]:
+                outputs[lang].append(" ".join(clause_words[lang]))
+
+    en_sentence = ", ".join(outputs["EN"])
+    en_sentence = (en_sentence[0].upper() + en_sentence[1:] + ".") if en_sentence else ""
+
+    return {
+        "translations": {
+            "ML": ", ".join(outputs["ML"]),
+            "KN": ", ".join(outputs["KN"]),
+            "TE": ", ".join(outputs["TE"]),
+            "EN": en_sentence,
+        },
+        "pass_tokens": pass_tokens,
+        "latency_ms": round((time.perf_counter() - start) * 1000, 2),
+    }
