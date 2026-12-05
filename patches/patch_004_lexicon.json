@@ -1,0 +1,108 @@
+{
+  "tamil_lexicon": [
+    { "lemma": "அறிஞர்", "stem": "அறிஞர்", "paradigm": "N_HUMAN_HON" },
+    { "lemma": "அண்ணா", "stem": "அண்ணா", "paradigm": "N_PROPER" },
+    { "lemma": "உயிரியல்", "stem": "உயிரியல்", "paradigm": "N_CONSONANT" },
+    { "lemma": "பூங்கா", "stem": "பூங்கா", "paradigm": "N_VOWEL_V_GLIDE" },
+    { "lemma": "புலி", "stem": "புலி", "paradigm": "N_VOWEL_Y_GLIDE" },
+    { "lemma": "ஒன்று", "stem": "ஒன்று", "paradigm": "N_NUMERAL_TU" },
+    { "lemma": "தப்பு", "stem": "தப்பு", "paradigm": "V_CLASS_3" },
+    { "lemma": "செல்", "stem": "செல்", "paradigm": "V_CLASS_5_IRREG" },
+    { "lemma": "தொடர்", "stem": "தொடர்", "paradigm": "V_CLASS_2" },
+    { "lemma": "வண்டலூர்", "stem": "வண்டலூர்", "paradigm": "N_PLACE" },
+    { "lemma": "மற்றும்", "stem": "மற்றும்", "paradigm": "CONJ_INDECL" },
+    { "lemma": "அது", "stem": "அதன", "paradigm": "PRON_DEMONSTRATIVE" },
+    { "lemma": "சுற்று", "stem": "சுற்று", "paradigm": "V_CLASS_3" },
+    { "lemma": "பகுதி", "stem": "பகுதி", "paradigm": "N_VOWEL_Y_GLIDE" },
+    { "lemma": "ரெட் அலர்ட்", "stem": "ரெட் அலர்ட்", "paradigm": "N_LOAN" },
+    { "lemma": "சிவப்பு", "stem": "சிவப்பு", "paradigm": "ADJ_NOUN" },
+    { "lemma": "எச்சரிக்கை", "stem": "எச்சரிக்கை", "paradigm": "N_VOWEL_Y_GLIDE" },
+    { "lemma": "விடு", "stem": "விடு", "paradigm": "V_CLASS_4" }
+  ],
+  "bilingual_lexicon": [
+    { "src_lemma": "அறிஞர்", "target_lang": "ML", "target_stem": "അറിഞ്ഞർ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அறிஞர்", "target_lang": "KN", "target_stem": "ಅರಿಞರ್", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அறிஞர்", "target_lang": "TE", "target_stem": "అరిఞర్", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அறிஞர்", "target_lang": "EN", "target_stem": "Arignar", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "அண்ணா", "target_lang": "ML", "target_stem": "അണ്ണാ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அண்ணா", "target_lang": "KN", "target_stem": "ಅಣ್ಣಾ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அண்ணா", "target_lang": "TE", "target_stem": "అణ్ణా", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அண்ணா", "target_lang": "EN", "target_stem": "Anna", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "உயிரியல்", "target_lang": "ML", "target_stem": "സുവോളജിക്കൽ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "உயிரியல்", "target_lang": "KN", "target_stem": "ಮೃಗಾಲಯ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "உயிரியல்", "target_lang": "TE", "target_stem": "జంతుప్రదర్శన", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "உயிரியல்", "target_lang": "EN", "target_stem": "Zoological", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "பூங்கா", "target_lang": "ML", "target_stem": "പാർക്ക്", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "பூங்கா", "target_lang": "KN", "target_stem": "ಉದ್ಯಾನವನ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "பூங்கா", "target_lang": "TE", "target_stem": "ఉద్యానవనము", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "பூங்கா", "target_lang": "EN", "target_stem": "Park", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "புலி", "target_lang": "ML", "target_stem": "കടുവ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "புலி", "target_lang": "KN", "target_stem": "ಹುಲಿ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "புலி", "target_lang": "TE", "target_stem": "పులి", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "புலி", "target_lang": "EN", "target_stem": "tiger", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "ஒன்று", "target_lang": "ML", "target_stem": "ഒന്ന്", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "ஒன்று", "target_lang": "KN", "target_stem": "ಒಂದು", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "ஒன்று", "target_lang": "TE", "target_stem": "ఒక", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "ஒன்று", "target_lang": "EN", "target_stem": "a", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "தப்பு", "target_lang": "ML", "target_stem": "രക്ഷപ്പെട", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "தப்பு", "target_lang": "KN", "target_stem": "ತಪ್ಪಿಸಿಕೊಳ್", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "தப்பு", "target_lang": "TE", "target_stem": "తప్పించుకొను", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "தப்பு", "target_lang": "EN", "target_stem": "escape", "paradigm": "V_DEFAULT" },
+
+    { "src_lemma": "செல்", "target_lang": "ML", "target_stem": "പോ", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "செல்", "target_lang": "KN", "target_stem": "ಹೋಗು", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "செல்", "target_lang": "TE", "target_stem": "వెళ్ళు", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "செல்", "target_lang": "EN", "target_stem": "go", "paradigm": "V_DEFAULT" },
+
+    { "src_lemma": "தொடர்", "target_lang": "ML", "target_stem": "തുടർ", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "தொடர்", "target_lang": "KN", "target_stem": "ಮುಂದುವರಿ", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "தொடர்", "target_lang": "TE", "target_stem": "కొనసాగు", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "தொடர்", "target_lang": "EN", "target_stem": "follow", "paradigm": "V_DEFAULT" },
+
+    { "src_lemma": "வண்டலூர்", "target_lang": "ML", "target_stem": "വണ്ടലൂർ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "வண்டலூர்", "target_lang": "KN", "target_stem": "ವಂಡಲೂರು", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "வண்டலூர்", "target_lang": "TE", "target_stem": "వండలూరు", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "வண்டலூர்", "target_lang": "EN", "target_stem": "Vandalur", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "மற்றும்", "target_lang": "ML", "target_stem": "ഒപ്പം", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "மற்றும்", "target_lang": "KN", "target_stem": "ಮತ್ತು", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "மற்றும்", "target_lang": "TE", "target_stem": "మరియు", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "மற்றும்", "target_lang": "EN", "target_stem": "and", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "அது", "target_lang": "ML", "target_stem": "അതിനെ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அது", "target_lang": "KN", "target_stem": "ಅದನ್ನು", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அது", "target_lang": "TE", "target_stem": "దానిని", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "அது", "target_lang": "EN", "target_stem": "it", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "சுற்று", "target_lang": "ML", "target_stem": "ചുറ്റു", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "சுற்று", "target_lang": "KN", "target_stem": "ಸುತ್ತು", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "சுற்று", "target_lang": "TE", "target_stem": "చుట్టు", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "சுற்று", "target_lang": "EN", "target_stem": "surround", "paradigm": "V_DEFAULT" },
+
+    { "src_lemma": "பகுதி", "target_lang": "ML", "target_stem": "പ്രദേശം", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "பகுதி", "target_lang": "KN", "target_stem": "ಪ್ರದೇಶ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "பகுதி", "target_lang": "TE", "target_stem": "ప్రాంతము", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "பகுதி", "target_lang": "EN", "target_stem": "area", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "சிவப்பு", "target_lang": "ML", "target_stem": "ചുവപ്പ്", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "சிவப்பு", "target_lang": "KN", "target_stem": "ಕೆಂಪು", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "சிவப்பு", "target_lang": "TE", "target_stem": "ఎరుపు", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "சிவப்பு", "target_lang": "EN", "target_stem": "red", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "எச்சரிக்கை", "target_lang": "ML", "target_stem": "മുന്നറിയിപ്പ്", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "எச்சரிக்கை", "target_lang": "KN", "target_stem": "ಎಚ್ಚರಿಕೆ", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "எச்சரிக்கை", "target_lang": "TE", "target_stem": "హెచ్చరిక", "paradigm": "N_DEFAULT" },
+    { "src_lemma": "எச்சரிக்கை", "target_lang": "EN", "target_stem": "alert", "paradigm": "N_DEFAULT" },
+
+    { "src_lemma": "விடு", "target_lang": "ML", "target_stem": "പുറപ്പെടുവി", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "விடு", "target_lang": "KN", "target_stem": "ಹೊರಡಿಸು", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "விடு", "target_lang": "TE", "target_stem": "జారీచేయు", "paradigm": "V_DEFAULT" },
+    { "src_lemma": "விடு", "target_lang": "EN", "target_stem": "issue", "paradigm": "V_DEFAULT" }
+  ]
+}
