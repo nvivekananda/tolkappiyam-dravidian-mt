@@ -1,143 +1,55 @@
 {
-  "patch_id": "patch_003_lexicon",
-  "version": "1.0.0",
-  "description": "Core Tamil root lemmas, sandhi rules, and everyday vocabulary mapped to patch_002_paradigms",
-  "sandhi_normalization": {
-    "strip_trailing_geminates": ["க்", "ச்", "த்", "ப்"],
-    "exceptions": ["நோக்கி", "பற்றி", "சுற்றி", "விட்டு"]
-  },
-  "surface_overrides": {
-    "பையன்": {
-      "lemma": "பையன்",
-      "pos": "NOUN",
-      "gloss": "boy",
-      "case": "nominative",
-      "number": "singular"
-    },
-    "மரத்தை": {
-      "lemma": "மரம்",
-      "pos": "NOUN",
-      "gloss": "tree",
-      "case": "accusative",
-      "number": "singular"
-    },
-    "நோக்கிக்": {
-      "lemma": "நோக்கு",
-      "pos": "POSTPOSITION_ADV",
-      "gloss": "towards / looking at",
-      "form": "adverbial_participle_sandhi"
-    },
-    "கற்களை": {
-      "lemma": "கல்",
-      "pos": "NOUN",
-      "gloss": "stone",
-      "case": "accusative",
-      "number": "plural"
-    },
-    "எறிந்ததால்": {
-      "lemma": "எறி",
-      "pos": "VERB",
-      "gloss": "because (he/she/it) threw",
-      "tense": "past",
-      "form": "causal_verbal_noun"
-    },
-    "பழங்கள்": {
-      "lemma": "பழம்",
-      "pos": "NOUN",
-      "gloss": "fruit",
-      "case": "nominative",
-      "number": "plural"
-    },
-    "விழுந்தன": {
-      "lemma": "விழு",
-      "pos": "VERB",
-      "gloss": "fell",
-      "tense": "past",
-      "png": "3pn_neuter_plural"
-    }
-  },
-  "lexicon": {
-    "nouns": [
-      { "lemma": "பையன்", "gloss": "boy", "stem_class": "consonant_final", "gender": "masculine" },
-      { "lemma": "மரம்", "gloss": "tree", "stem_class": "am_neuter", "gender": "neuter" },
-      { "lemma": "கல்", "gloss": "stone", "stem_class": "consonant_final_geminating", "oblique_stem": "கற்", "gender": "neuter" },
-      { "lemma": "பழம்", "gloss": "fruit", "stem_class": "am_neuter", "gender": "neuter" },
-      { "lemma": "வீடு", "gloss": "house", "stem_class": "du_ru_geminating", "oblique_stem": "வீட்டு", "gender": "neuter" },
-      { "lemma": "நாடு", "gloss": "country", "stem_class": "du_ru_geminating", "oblique_stem": "நாட்டு", "gender": "neuter" },
-      { "lemma": "ஆறு", "gloss": "river", "stem_class": "du_ru_geminating", "oblique_stem": "ஆற்று", "gender": "neuter" },
-      { "lemma": "நீர்", "gloss": "water", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "தண்ணீர்", "gloss": "water", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "கண்", "gloss": "eye", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "கை", "gloss": "hand", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "கால்", "gloss": "leg / foot", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "தலை", "gloss": "head", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "மனிதன்", "gloss": "man / human", "stem_class": "consonant_final", "gender": "masculine" },
-      { "lemma": "பெண்", "gloss": "woman / girl", "stem_class": "consonant_final", "gender": "feminine" },
-      { "lemma": "குழந்தை", "gloss": "child", "stem_class": "front_vowel_glide", "gender": "common" },
-      { "lemma": "அம்மா", "gloss": "mother", "stem_class": "back_vowel_glide", "gender": "feminine" },
-      { "lemma": "அப்பா", "gloss": "father", "stem_class": "back_vowel_glide", "gender": "masculine" },
-      { "lemma": "நண்பன்", "gloss": "friend", "stem_class": "consonant_final", "gender": "masculine" },
-      { "lemma": "ஆசிரியர்", "gloss": "teacher", "stem_class": "consonant_final", "gender": "honorific" },
-      { "lemma": "மாணவன்", "gloss": "student", "stem_class": "consonant_final", "gender": "masculine" },
-      { "lemma": "பள்ளி", "gloss": "school", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "புத்தகம்", "gloss": "book", "stem_class": "am_neuter", "gender": "neuter" },
-      { "lemma": "கடிதம்", "gloss": "letter", "stem_class": "am_neuter", "gender": "neuter" },
-      { "lemma": "பணம்", "gloss": "money", "stem_class": "am_neuter", "gender": "neuter" },
-      { "lemma": "நேரம்", "gloss": "time", "stem_class": "am_neuter", "gender": "neuter" },
-      { "lemma": "நாள்", "gloss": "day", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "இரவு", "gloss": "night", "stem_class": "back_vowel_glide", "gender": "neuter" },
-      { "lemma": "காலை", "gloss": "morning", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "மாலை", "gloss": "evening", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "ஊர்", "gloss": "town / village", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "நகரம்", "gloss": "city", "stem_class": "am_neuter", "gender": "neuter" },
-      { "lemma": "கடை", "gloss": "shop", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "பூ", "gloss": "flower", "stem_class": "back_vowel_glide", "gender": "neuter" },
-      { "lemma": "இலை", "gloss": "leaf", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "மழை", "gloss": "rain", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "வெயில்", "gloss": "sunlight / heat", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "காற்று", "gloss": "wind / air", "stem_class": "du_ru_geminating", "oblique_stem": "காற்று", "gender": "neuter" },
-      { "lemma": "நாய்", "gloss": "dog", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "பூனை", "gloss": "cat", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "பறவை", "gloss": "bird", "stem_class": "front_vowel_glide", "gender": "neuter" },
-      { "lemma": "மீன்", "gloss": "fish", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "உணவு", "gloss": "food", "stem_class": "back_vowel_glide", "gender": "neuter" },
-      { "lemma": "பால்", "gloss": "milk", "stem_class": "consonant_final", "gender": "neuter" },
-      { "lemma": "சோறு", "gloss": "cooked rice", "stem_class": "du_ru_geminating", "oblique_stem": "சோற்று", "gender": "neuter" }
-    ],
-    "verbs": [
-      { "lemma": "நோக்கு", "gloss": "look at / aim at", "verb_class": 3 },
-      { "lemma": "எறி", "gloss": "throw", "verb_class": 2 },
-      { "lemma": "விழு", "gloss": "fall", "verb_class": 2 },
-      { "lemma": "செய்", "gloss": "do / make", "verb_class": 1 },
-      { "lemma": "அறி", "gloss": "know", "verb_class": 2 },
-      { "lemma": "வாங்கு", "gloss": "buy / receive", "verb_class": 3 },
-      { "lemma": "எழுது", "gloss": "write", "verb_class": 3 },
-      { "lemma": "பேசு", "gloss": "speak / talk", "verb_class": 3 },
-      { "lemma": "ஓடு", "gloss": "run", "verb_class": 3 },
-      { "lemma": "பாடு", "gloss": "sing", "verb_class": 3 },
-      { "lemma": "ஆடு", "gloss": "dance / play", "verb_class": 3 },
-      { "lemma": "தேடு", "gloss": "search", "verb_class": 3 },
-      { "lemma": "சாப்பிடு", "gloss": "eat", "verb_class": 4 },
-      { "lemma": "விடு", "gloss": "leave / let", "verb_class": 4 },
-      { "lemma": "படு", "gloss": "lie down / experience", "verb_class": 4 },
-      { "lemma": "உண்", "gloss": "eat (literary)", "verb_class": 5 },
-      { "lemma": "கல்", "gloss": "learn", "verb_class": 5 },
-      { "lemma": "நில்", "gloss": "stand", "verb_class": 5 },
-      { "lemma": "பார்", "gloss": "see / watch", "verb_class": 6 },
-      { "lemma": "படி", "gloss": "read / study", "verb_class": 6 },
-      { "lemma": "கொடு", "gloss": "give", "verb_class": 6 },
-      { "lemma": "எடு", "gloss": "take", "verb_class": 6 },
-      { "lemma": "குடி", "gloss": "drink", "verb_class": 6 },
-      { "lemma": "சிரி", "gloss": "laugh / smile", "verb_class": 6 },
-      { "lemma": "அடி", "gloss": "hit / strike", "verb_class": 6 },
-      { "lemma": "நட", "gloss": "walk / happen", "verb_class": 7 },
-      { "lemma": "இரு", "gloss": "be / sit", "verb_class": 7 },
-      { "lemma": "பற", "gloss": "fly", "verb_class": 7 },
-      { "lemma": "திற", "gloss": "open", "verb_class": 7 },
-      { "lemma": "வா", "gloss": "come", "verb_class": "irregular" },
-      { "lemma": "போ", "gloss": "go", "verb_class": "irregular" },
-      { "lemma": "தா", "gloss": "give (to 1st/2nd person)", "verb_class": "irregular" },
-      { "lemma": "சொல்", "gloss": "say / tell", "verb_class": "irregular" }
-    ]
-  }
+  "tamil_lexicon": [
+    { "lemma": "பையன்", "stem": "பையன்", "paradigm": "N_CONS_MASC" },
+    { "lemma": "மரம்", "stem": "மர", "paradigm": "N_AM_NEUTER" },
+    { "lemma": "நோக்கு", "stem": "நோக்கு", "paradigm": "V_CLASS_3" },
+    { "lemma": "கல்", "stem": "க", "paradigm": "N_KAL_GEM" },
+    { "lemma": "எறி", "stem": "எறி", "paradigm": "V_CLASS_2" },
+    { "lemma": "பழம்", "stem": "பழ", "paradigm": "N_AM_NEUTER" },
+    { "lemma": "விழு", "stem": "விழு", "paradigm": "V_CLASS_2" },
+    { "lemma": "புத்தகம்", "stem": "புத்தக", "paradigm": "N_AM_NEUTER" },
+    { "lemma": "நகரம்", "stem": "நகர", "paradigm": "N_AM_NEUTER" },
+    { "lemma": "மனிதன்", "stem": "மனிதன்", "paradigm": "N_CONS_MASC" },
+    { "lemma": "நண்பன்", "stem": "நண்பன்", "paradigm": "N_CONS_MASC" }
+  ],
+  "bilingual_lexicon": [
+    { "src_lemma": "பையன்", "target_lang": "ML", "target_stem": "ആൺകുട്ടി", "paradigm": "ML_N_CONS" },
+    { "src_lemma": "பையன்", "target_lang": "KN", "target_stem": "ಹುಡುಗ", "paradigm": "KN_N_CONS" },
+    { "src_lemma": "பையன்", "target_lang": "TE", "target_stem": "బాలు", "paradigm": "TE_N_CONS" },
+    { "src_lemma": "பையன்", "target_lang": "EN", "target_stem": "boy", "paradigm": "EN_N_REG" },
+
+    { "src_lemma": "மரம்", "target_lang": "ML", "target_stem": "മര", "paradigm": "ML_N_AM" },
+    { "src_lemma": "மரம்", "target_lang": "KN", "target_stem": "ಮರ", "paradigm": "KN_N_A" },
+    { "src_lemma": "மரம்", "target_lang": "TE", "target_stem": "వృక్ష", "paradigm": "TE_N_MU" },
+    { "src_lemma": "மரம்", "target_lang": "EN", "target_stem": "tree", "paradigm": "EN_N_REG" },
+
+    { "src_lemma": "நோக்கு", "target_lang": "ML", "target_stem": "നോക്ക", "paradigm": "ML_V_GEN" },
+    { "src_lemma": "நோக்கு", "target_lang": "KN", "target_stem": "ನೋಡ", "paradigm": "KN_V_GEN" },
+    { "src_lemma": "நோக்கு", "target_lang": "TE", "target_stem": "చూస", "paradigm": "TE_V_GEN" },
+    { "src_lemma": "நோக்கு", "target_lang": "EN", "target_stem": "aim", "paradigm": "EN_V_GEN" },
+
+    { "src_lemma": "கல்", "target_lang": "ML", "target_stem": "ക", "paradigm": "ML_N_KAL" },
+    { "src_lemma": "கல்", "target_lang": "KN", "target_stem": "ಕ", "paradigm": "KN_N_KAL" },
+    { "src_lemma": "கல்", "target_lang": "TE", "target_stem": "రా", "paradigm": "TE_N_KAL" },
+    { "src_lemma": "கல்", "target_lang": "EN", "target_stem": "stone", "paradigm": "EN_N_REG" },
+
+    { "src_lemma": "எறி", "target_lang": "ML", "target_stem": "എറിഞ്ഞ", "paradigm": "ML_V_GEN" },
+    { "src_lemma": "எறி", "target_lang": "KN", "target_stem": "ಎಸೆದ", "paradigm": "KN_V_GEN" },
+    { "src_lemma": "எறி", "target_lang": "TE", "target_stem": "విసిరి", "paradigm": "TE_V_GEN" },
+    { "src_lemma": "எறி", "target_lang": "EN", "target_stem": "throw", "paradigm": "EN_V_GEN" },
+
+    { "src_lemma": "பழம்", "target_lang": "ML", "target_stem": "പഴ", "paradigm": "ML_N_AM" },
+    { "src_lemma": "பழம்", "target_lang": "KN", "target_stem": "ಹಣ್ಣು", "paradigm": "KN_N_A" },
+    { "src_lemma": "பழம்", "target_lang": "TE", "target_stem": "ఫల", "paradigm": "TE_N_MU" },
+    { "src_lemma": "பழம்", "target_lang": "EN", "target_stem": "fruit", "paradigm": "EN_N_REG" },
+
+    { "src_lemma": "விழு", "target_lang": "ML", "target_stem": "വീണ", "paradigm": "ML_V_GEN" },
+    { "src_lemma": "விழு", "target_lang": "KN", "target_stem": "ಬಿದ್ದ", "paradigm": "KN_V_GEN" },
+    { "src_lemma": "விழு", "target_lang": "TE", "target_stem": "పడ్డా", "paradigm": "TE_V_GEN" },
+    { "src_lemma": "விழு", "target_lang": "EN", "target_stem": "fall", "paradigm": "EN_V_GEN" }
+  ]
 }
+
+How to Apply & Verify
+
+• Update Both F
