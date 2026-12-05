@@ -53,7 +53,7 @@
     { "target_lang": "EN", "paradigm": "T4_NOUN", "section": "CASE", "tag": "LOC_PL", "template": "in {stem}s" }
   ]
 }
-{
+
   "tamil_lexicon": [
     { "lemma": "அறிஞர்", "stem": "அறிஞர்", "paradigm": "P4_INDECL" },
     { "lemma": "அண்ணா", "stem": "அண்ணா", "paradigm": "P4_INDECL" },
