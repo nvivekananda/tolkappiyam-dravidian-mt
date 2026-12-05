@@ -18,6 +18,35 @@ SCRIPT_RANGES = {
     "EN": (0x0020, 0x007E),
 }
 
+EN_IRREGULAR_PAST = {
+    "throw": "threw",
+    "fall": "fell",
+    "come": "came",
+    "go": "went",
+    "give": "gave",
+    "take": "took",
+    "see": "saw",
+    "eat": "ate",
+    "drink": "drank",
+    "run": "ran",
+    "write": "wrote",
+    "speak": "spoke",
+    "sing": "sang",
+    "do": "did",
+    "make": "made",
+    "say": "said",
+    "tell": "told",
+    "buy": "bought",
+    "hit": "hit",
+    "fly": "flew",
+}
+
+EN_POSTPOSITION_VERBS = {
+    "நோக்கு": "at",
+    "பற்றி": "about",
+    "சுற்றி": "around",
+}
+
 
 def normalize_nfc(text: str) -> str:
     return unicodedata.normalize("NFC", text.strip())
@@ -38,6 +67,86 @@ def verify_script_isolation(text: str, lang: str) -> str:
         if ch.isalpha() and not (low <= code <= high):
             raise ValueError(f"Script leak in {lang}: '{ch}' (U+{code:04X})")
     return text
+
+
+def to_english_past(base_verb: str) -> str:
+    clean = base_verb.strip().lower()
+    if clean in EN_IRREGULAR_PAST:
+        return EN_IRREGULAR_PAST[clean]
+    if clean.endswith("e"):
+        return clean + "d"
+    if len(clean) > 2 and clean.endswith("y") and clean[-2] not in "aeiou":
+        return clean[:-1] + "ied"
+    return clean + "ed"
+
+
+def render_english_clause(tokens: list[dict]) -> str:
+    """Deterministically reorders Tamil SOV clause tokens into natural English SVO."""
+    if not tokens:
+        return ""
+
+    if any(t["pass"] or t["missing"] for t in tokens):
+        return " ".join(t["surface"] for t in tokens)
+
+    # Pass 1: Collapse [Noun + Postpositional Verb (e.g., மரத்தை நோக்கிக் -> at the tree)]
+    collapsed = []
+    i = 0
+    while i < len(tokens):
+        cur = tokens[i]
+        nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+        if nxt and nxt["tag"] == "ADV_PART" and nxt["lemma"] in EN_POSTPOSITION_VERBS:
+            prep = EN_POSTPOSITION_VERBS[nxt["lemma"]]
+            noun_phrase = f"the {cur['surface']}" if cur["tag"].endswith("_SG") else cur["surface"]
+            collapsed.append({"role": "PP", "text": f"{prep} {noun_phrase}"})
+            i += 2
+            continue
+        collapsed.append({"role": "TOKEN", "token": cur})
+        i += 1
+
+    # Pass 2: Extract Subject, Direct Object, Prepositional Phrases, and Main Verb
+    prefix_conj = ""
+    subjects = []
+    objects = []
+    prep_phrases = []
+    verbs = []
+
+    for item in collapsed:
+        if item["role"] == "PP":
+            prep_phrases.append(item["text"])
+            continue
+
+        tok = item["token"]
+        tag = tok["tag"]
+        surf = tok["surface"]
+
+        if tag.startswith("NOM_"):
+            phrase = f"the {surf}" if tag == "NOM_SG" else surf
+            subjects.append(phrase)
+        elif tag.startswith("ACC_"):
+            phrase = f"the {surf}" if tag == "ACC_SG" else surf
+            objects.append(phrase)
+        elif tag.startswith(("DAT_", "LOC_", "ABL_", "INS_")):
+            prep_phrases.append(surf)
+        elif tag == "PAST_CAUSAL":
+            prefix_conj = "Because"
+            verbs.append(to_english_past(surf))
+        elif tag.startswith("PAST_"):
+            verbs.append(to_english_past(surf))
+        elif tag == "ADV_PART":
+            verbs.append(to_english_past(surf))
+        else:
+            verbs.append(surf)
+
+    # Assemble in English order: [Conjunction] + [Subject] + [Verb] + [Object] + [Prep Phrases]
+    parts = []
+    if prefix_conj:
+        parts.append(prefix_conj)
+    parts.extend(subjects)
+    parts.extend(verbs)
+    parts.extend(objects)
+    parts.extend(prep_phrases)
+
+    return " ".join(parts).strip()
 
 
 def initialize_database() -> list[str]:
@@ -153,6 +262,8 @@ def translate_text(passage: str) -> dict:
         clauses = [c.strip() for c in re.split(r"(?<!\d)[,;।.!?]+(?!\d)", passage) if c.strip()]
         for clause in clauses:
             clause_words = {lang: [] for lang in TARGET_LANGS}
+            en_tokens = []
+
             for raw_token in clause.split():
                 clean = normalize_nfc(raw_token)
                 candidates = [clean]
@@ -163,40 +274,52 @@ def translate_text(passage: str) -> dict:
                 for cand in candidates:
                     match = conn.execute(
                         "SELECT lemma, tag FROM tamil_surface_index WHERE surface_iso = ?", (cand,)
-                    ).fetchone()
-                    if match:
-                        break
-
-                if not match:
-                    if clean not in seen_pass:
-                        seen_pass.add(clean)
-                        pass_tokens.append(clean)
-                    for lang in TARGET_LANGS:
-                        clause_words[lang].append(f"[PASS:{clean}]")
-                    continue
-
-                lemma, tag = match
-                for lang in TARGET_LANGS:
-                    row = conn.execute("""
-                        SELECT b.target_stem, tp.template
-                        FROM bilingual_lexicon b
-                        JOIN target_paradigms tp
-                          ON b.target_lang = tp.target_lang AND b.paradigm = tp.paradigm
-                        WHERE b.src_lemma = ? AND b.target_lang = ? AND tp.tag = ?
-                    """, (lemma, lang, tag)).fetchone()
-
-                    if row:
-                        surface = row[1].format(stem=row[0])
-                        verify_script_isolation(surface, lang)
-                        clause_words[lang].append(surface)
-                    else:
-                        clause_words[lang].append(f"[MISSING_TAG:{lemma}:{tag}]")
-
-            for lang in TARGET_LANGS:
-                outputs[lang].append(" ".join(clause_words[lang]))
-
-    return {
-        "translations": {lang: ", ".join(parts) for lang, parts in outputs.items()},
-        "pass_tokens": pass_tokens,
-        "latency_ms": round((time.perf_counter() - start) * 1000, 2),
-    }
+).fetchone()
+if match:
+break
+if not match:
+if clean not in seen_pass:
+seen_pass.add(clean)
+pass_tokens.append(clean)
+for lang in TARGET_LANGS:
+clause_words[lang].append(f"[PASS:{clean}]")
+en_tokens.append({"surface": f"[PASS:{clean}]", "tag": "", "lemma": "", "pass": True, "missing": False})
+continue
+lemma, tag = match
+for lang in TARGET_LANGS:
+row = conn.execute("""
+SELECT b.target_stem, tp.template
+FROM bilingual_lexicon b
+JOIN target_paradigms tp
+ON b.target_lang = tp.target_lang AND b.paradigm = tp.paradigm
+WHERE b.src_lemma = ? AND b.target_lang = ? AND tp.tag = ?
+""", (lemma, lang, tag)).fetchone()
+if row:
+surface = row[1].format(stem=row[0])
+verify_script_isolation(surface, lang)
+clause_words[lang].append(surface)
+if lang == "EN":
+en_tokens.append({"surface": surface, "tag": tag, "lemma": lemma, "pass": False, "missing": False})
+else:
+miss = f"[MISSING_TAG:{lemma}:{tag}]"
+clause_words[lang].append(miss)
+if lang == "EN":
+en_tokens.append({"surface": miss, "tag": tag, "lemma": lemma, "pass": False, "missing": True})
+for lang in TARGET_LANGS:
+if lang == "EN":
+outputs["EN"].append(render_english_clause(en_tokens))
+else:
+outputs[lang].append(" ".join(clause_words[lang]))
+en_sentence = ", ".join(outputs["EN"])
+if en_sentence:
+en_sentence = en_sentence[0].upper() + en_sentence[1:] + "."
+return {
+"translations": {
+"ML": ", ".join(outputs["ML"]),
+"KN": ", ".join(outputs["KN"]),
+"TE": ", ".join(outputs["TE"]),
+"EN": en_sentence,
+},
+"pass_tokens": pass_tokens,
+"latency_ms": round((time.perf_counter() - start) * 1000, 2),
+}
