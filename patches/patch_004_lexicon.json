@@ -7,7 +7,8 @@
     { "paradigm": "P4_PRON_ATU", "section": "CASE", "tag": "ACC_SG", "suffix": "னை", "drop_chars": 1 },
     { "paradigm": "P4_VERB_C3", "section": "NONFIN", "tag": "ADV_PART", "suffix": "ி", "drop_chars": 1 },
     { "paradigm": "P4_VERB_C3", "section": "PART", "tag": "REL_PART", "suffix": "ியுள்ள", "drop_chars": 1 },
-    { "paradigm": "P4_VERB_CEL_CAUS", "section": "CAUS", "tag": "PAST_CAUSAL", "suffix": "ன்றதை", "drop_chars": 1 },
+    { "paradigm": "P4_VERB_CEL_CAUS", "section": "CAUS", "tag": "PAST_CAUSAL", "suffix": "ன்றதை", "drop_chars": 2 },
+
     { "paradigm": "P4_VERB_C2", "section": "NONFIN", "tag": "ADV_PART", "suffix": "ந்து", "drop_chars": 0 },
     { "paradigm": "P4_VERB_C4_PASS", "section": "FIN", "tag": "PASS_PERF_3SG_N", "suffix": "க்கப்பட்டுள்ளது", "drop_chars": 0 }
   ],
