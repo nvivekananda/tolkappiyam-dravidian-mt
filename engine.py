@@ -79,14 +79,14 @@ def initialize_database() -> list[str]:
             if row and row[0] == digest:
                 continue
 
-          with open(filepath, "r", encoding="utf-8-sig") as f:
-              raw_text = f.read()
-              if not raw_text.strip():
-                  continue
-              try:
-                  data = json.loads(raw_text)
-              except json.JSONDecodeError as e:
-                  raise ValueError(f"Invalid JSON in {filename} at line {e.lineno}, col {e.colno}: {e.msg}") from e
+            with open(filepath, "r", encoding="utf-8-sig") as f:
+                raw_text = f.read()
+                if not raw_text.strip():
+                    continue
+                try:
+                    data = json.loads(raw_text)
+                except json.JSONDecodeError as e:
+                    raise ValueError(f"Invalid JSON in {filename} at line {e.lineno}, col {e.colno}: {e.msg}") from e
 
             for p in data.get("tamil_paradigms", []):
                 conn.execute(
