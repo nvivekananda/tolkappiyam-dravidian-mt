@@ -276,13 +276,13 @@ def translate_text(passage: str) -> dict:
                         "SELECT lemma, tag FROM tamil_surface_index WHERE surface_iso = ?", (cand,)
 ).fetchone()
 if match:
-break
+  break
 if not match:
 if clean not in seen_pass:
-seen_pass.add(clean)
+  seen_pass.add(clean)
 pass_tokens.append(clean)
 for lang in TARGET_LANGS:
-clause_words[lang].append(f"[PASS:{clean}]")
+  clause_words[lang].append(f"[PASS:{clean}]")
 en_tokens.append({"surface": f"[PASS:{clean}]", "tag": "", "lemma": "", "pass": True, "missing": False})
 continue
 lemma, tag = match
@@ -295,19 +295,19 @@ ON b.target_lang = tp.target_lang AND b.paradigm = tp.paradigm
 WHERE b.src_lemma = ? AND b.target_lang = ? AND tp.tag = ?
 """, (lemma, lang, tag)).fetchone()
 if row:
-surface = row[1].format(stem=row[0])
+  surface = row[1].format(stem=row[0])
 verify_script_isolation(surface, lang)
 clause_words[lang].append(surface)
 if lang == "EN":
-en_tokens.append({"surface": surface, "tag": tag, "lemma": lemma, "pass": False, "missing": False})
+  en_tokens.append({"surface": surface, "tag": tag, "lemma": lemma, "pass": False, "missing": False})
 else:
 miss = f"[MISSING_TAG:{lemma}:{tag}]"
 clause_words[lang].append(miss)
 if lang == "EN":
-en_tokens.append({"surface": miss, "tag": tag, "lemma": lemma, "pass": False, "missing": True})
+  en_tokens.append({"surface": miss, "tag": tag, "lemma": lemma, "pass": False, "missing": True})
 for lang in TARGET_LANGS:
 if lang == "EN":
-outputs["EN"].append(render_english_clause(en_tokens))
+  outputs["EN"].append(render_english_clause(en_tokens))
 else:
 outputs[lang].append(" ".join(clause_words[lang]))
 en_sentence = ", ".join(outputs["EN"])
