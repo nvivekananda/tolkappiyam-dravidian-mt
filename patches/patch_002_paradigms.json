@@ -107,10 +107,9 @@
     { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "LOC_SG", "template": "in {stem}" },
     { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "NOM_PL", "template": "{stem}s" },
     { "target_lang": "EN", "paradigm": "EN_N_REG", "section": "NOUN", "tag": "ACC_PL", "template": "{stem}s" },
-
-{ "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_3PN_PL", "template": "{stem}-PAST" },
-{ "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_3SM", "template": "{stem}-PAST" },
-{ "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_CAUSAL", "template": "because-{stem}-PAST" },
-{ "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "ADV_PART", "template": "towards-{stem}" }
+    { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_3PN_PL", "template": "{stem}" },
+    { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_3SM", "template": "{stem}" },
+    { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_CAUSAL", "template": "{stem}" },
+    { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "ADV_PART", "template": "{stem}" }
 ]
 }
