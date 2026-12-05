@@ -170,9 +170,7 @@
     { "src_lemma": "விடு", "target_lang": "KN", "target_stem": "ಹೊರಡಿಸಲಾಗಿದೆ", "paradigm": "T4_BARE" },
     { "src_lemma": "விடு", "target_lang": "TE", "target_stem": "జారీచేయబడింది", "paradigm": "T4_BARE" },
     { "src_lemma": "விடு", "target_lang": "EN", "target_stem": "issued", "paradigm": "T4_BARE" }
-  ]
-}
-
+  
     { "src_lemma": "எச்சரிக்கை", "target_lang": "ML", "target_stem": "മുന്നറിയിപ്പ്)", "paradigm": "T4_BARE" },
     { "src_lemma": "எச்சரிக்கை", "target_lang": "KN", "target_stem": "ಎಚ್ಚರಿಕೆ)", "paradigm": "T4_BARE" },
     { "src_lemma": "எச்சரிக்கை", "target_lang": "TE", "target_stem": "హెచ్చరిక)", "paradigm": "T4_BARE" },
