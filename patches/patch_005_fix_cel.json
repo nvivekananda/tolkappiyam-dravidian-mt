@@ -1,0 +1,20 @@
+{
+  "tamil_paradigms": [
+    { "paradigm": "P5_CEL_DIRECT", "section": "CAUS", "tag": "PAST_CAUSAL", "suffix": "", "drop_chars": 0 }
+  ],
+  "target_paradigms": [
+    { "target_lang": "ML", "paradigm": "T5_CEL_DIRECT", "section": "ALL", "tag": "PAST_CAUSAL", "template": "{stem}" },
+    { "target_lang": "KN", "paradigm": "T5_CEL_DIRECT", "section": "ALL", "tag": "PAST_CAUSAL", "template": "{stem}" },
+    { "target_lang": "TE", "paradigm": "T5_CEL_DIRECT", "section": "ALL", "tag": "PAST_CAUSAL", "template": "{stem}" },
+    { "target_lang": "EN", "paradigm": "T5_CEL_DIRECT", "section": "ALL", "tag": "PAST_CAUSAL", "template": "{stem}" }
+  ],
+  "tamil_lexicon": [
+    { "lemma": "சென்றதை", "stem": "சென்றதை", "paradigm": "P5_CEL_DIRECT" }
+  ],
+  "bilingual_lexicon": [
+    { "src_lemma": "சென்றதை", "target_lang": "ML", "target_stem": "പോയതിനെ", "paradigm": "T5_CEL_DIRECT" },
+    { "src_lemma": "சென்றதை", "target_lang": "KN", "target_stem": "ಹೋದದ್ದನ್ನು", "paradigm": "T5_CEL_DIRECT" },
+    { "src_lemma": "சென்றதை", "target_lang": "TE", "target_stem": "వెళ్ళినదానిని", "paradigm": "T5_CEL_DIRECT" },
+    { "src_lemma": "சென்றதை", "target_lang": "EN", "target_stem": "go", "paradigm": "T5_CEL_DIRECT" }
+  ]
+}
