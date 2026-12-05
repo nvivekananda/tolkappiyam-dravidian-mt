@@ -111,5 +111,6 @@
     { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_3SM", "template": "{stem}" },
     { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_CAUSAL", "template": "{stem}" },
     { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "ADV_PART", "template": "{stem}" }
+
 ]
 }
