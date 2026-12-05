@@ -113,3 +113,4 @@
 { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "PAST_CAUSAL", "template": "because-{stem}-PAST" },
 { "target_lang": "EN", "paradigm": "EN_V_GEN", "section": "VERB", "tag": "ADV_PART", "template": "towards-{stem}" }
 ]
+}
